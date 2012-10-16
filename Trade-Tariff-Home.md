@@ -1,1 +1,0 @@
-* [Attaching national footnotes to measures](https://github.com/alphagov/trade-tariff-backend/wiki/Attaching-national-footnotes-to-measures)
