@@ -1,3 +1,7 @@
+HMRC provided us with an Oracle .dmp.
+
+This was imported into Oracle and then exported as CSV (using SQL Developer). Longer-term, we might want to use something like https://gist.github.com/3713603
+
 Assuming there we have CHIEF CSVs exported from Oracle database (etariff binary file).
 
 ```sql
