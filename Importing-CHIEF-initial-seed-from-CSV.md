@@ -21,4 +21,8 @@ DELETE FROM chief_mfcm WHERE LENGTH(cmdty_code) = 8 AND msr_type NOT IN ('CEX','
 UPDATE chief_mfcm SET tar_msr_no = NULL where tar_msr_no = '';
 UPDATE chief_tame SET tar_msr_no = NULL where tar_msr_no = '';
 UPDATE chief_tamf SET tar_msr_no = NULL where tar_msr_no = '';
+
+LOAD DATA INFILE "TBL9.csv" INTO TABLE chief_tbl9 COLUMNS TERMINATED BY ',' OPTIONALLY ENCLOSED BY '"' ESCAPED BY '\\' LINES TERMINATED BY '\n' IGNORE 1 LINES (@fe_tsmp, @tbl_type, @tbl_code, txtlnno, @amend_indicator, @tbl_txt) SET fe_tsmp = STR_TO_DATE(@fe_tsmp, '%Y-%m-%dT%T'), tbl_type = nullif(@tbl_type, ''), tbl_code = nullif(@tbl_code, ''), tbl_txt = nullif(@tbl_txt, ''), amend_indicator = 'I';
+
+DELETE FROM chief_tbl9 WHERE tbl_type != 'UNOQ';
 ```
