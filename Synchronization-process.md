@@ -25,13 +25,7 @@
 
 ## Transform
 
-* Updates marked as failed present
-  * Log error, send error email
-* No updates marked as failed
-  * Process CHIEF records.
-    * No errors occured while processing.
-      * Log info message?
-      * Send success email?
-    * Errors occured while processing
-      * Log error, send error email
-      * Revert everything? Reload db snapshot..?
+* Traverse unprocessed operation in chief_mfcm, chief_tame tables an process them.
+* Send success email if transformation succeeded (successful_transformation_notice) to tariff alerts list.
+* Send email with exception details if transformation fails (failed_transformation_notice) to tariff alerts list.
+* Undo transaction, reverting all changes (see above in apply section).
