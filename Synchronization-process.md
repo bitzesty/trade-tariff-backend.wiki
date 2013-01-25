@@ -4,11 +4,13 @@
 
 ### Download
 
-* Download all updates up until today for both CHIEF and TARIC. We only download updates since 6th of June 2012 for TARIC and 30th of June 2012 for CHIEF (as initial seed files cover measures before these dates). We only download updates for those days that we do not have entry in the database for (meaning no pending/applied/missing/failed entry for particular update type/day combo).
+* Download all updates up until today for both CHIEF and TARIC. 
+  * We only download updates since 6th of June 2012 for TARIC and 30th of June 2012 for CHIEF (as initial seed files cover measures before these dates).
   * We notify tariff alerts list if there is no CHIEF or TARIC update for 3rd time in a row (missing_updates email).
   * We notify tariff alerts list if update cannot be written to file system due to permission errors (file_write_error email).
   * We mark update as failed if we retry downloading it for pre-set max retry count. If there are any failed updates, updates will not applied later. We send retry_count_exceeded email to tariff alerts list.
   * If we receive update with blank content we mark it as failed and send email (blank_update) to tariff alerts list.
+  * We do not redownload failed updates. You have to manually remove this entry from file system so that it would get recreated.
 
 ### Apply
 
