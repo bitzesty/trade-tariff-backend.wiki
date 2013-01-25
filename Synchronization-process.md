@@ -11,6 +11,9 @@
   * We mark update as failed if we retry downloading it for pre-set max retry count. If there are any failed updates, updates will not applied later. We send retry_count_exceeded email to tariff alerts list.
   * If we receive update with blank content we mark it as failed and send email (blank_update) to tariff alerts list.
   * We do not redownload failed updates. You have to manually remove this entry from file system so that it would get redownloaded.
+  * We mark update as missing if server successfully returns 404 Not Found response without errors. We mark updates as missing only on the next day, considering the fact that may appear in the server at any time throughout the day. Missing updates do not need redownloading.
+  * Successfully downloaded update is marked as Pending (as pending for application).
+  * Applied update is the one that has been parsed and its records were transfered to the database.
 
 ### Apply
 
