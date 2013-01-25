@@ -20,19 +20,13 @@
 
 5. [Import CHIEF initial seed files](https://github.com/alphagov/trade-tariff-backend/wiki/Importing-CHIEF-initial-seed-from-CSV).
 
-6. Cleanup CHIEF initial seed.
-
-    ```shell
-    bundle exec rake tariff:support:fix_chief_records
-    ```
-
-7. Perform initial CHIEF transformation (around 3 hours).
+6. Perform initial CHIEF transformation (around 3 hours).
 
     ```shell
     time MODE=initial_load bundle exec rake tariff:sync:transform 
     ```
 
-8. Synchronize with latest updates (around 2 hours).
+7. Synchronize with latest updates (around 2 hours).
 
     ```shell
     bundle exec rake tariff:sync:apply
