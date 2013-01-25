@@ -10,7 +10,7 @@
   * We notify tariff alerts list if update cannot be written to file system due to permission errors (file_write_error email).
   * We mark update as failed if we retry downloading it for pre-set max retry count. If there are any failed updates, updates will not applied later. We send retry_count_exceeded email to tariff alerts list.
   * If we receive update with blank content we mark it as failed and send email (blank_update) to tariff alerts list.
-  * We do not redownload failed updates. You have to manually remove this entry from file system so that it would get recreated.
+  * We do not redownload failed updates. You have to manually remove this entry from file system so that it would get redownloaded.
 
 ### Apply
 
