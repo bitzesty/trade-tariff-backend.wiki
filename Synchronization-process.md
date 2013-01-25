@@ -17,17 +17,11 @@
 
 ### Apply
 
-* Updates marked as failed present
-  * Log error, send error email
-* No updates marked as failed
-  * Try applying updates
-    * Errors occured while applying
-      * Log error, send email
-      * Revert everything back
-      * Mark update as failed
-    * No errors occured while applying
-      * Log info message?
-      * Send success email?
+* Pre-condition: application process does not start if there are updates marked as failed. We notify tariff alerts list with failures_reminder email.
+* We apply updates in ascending (by issue date) order starting with TARIC as CHIEF can depend on changes in TARIC.
+* We invoke Chief Transformer (see next section for details) after each CHIEF update is applied.
+* Each update application (and transformation) is wrapped into transaction, so in case of any errors we undo the changes.
+* We send error email (applied) to tariff alerts list in case there is an exception during application/transformation.
 
 ## Transform
 
