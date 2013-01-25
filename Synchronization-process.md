@@ -1,7 +1,5 @@
 # Synchronize
 
-## Download & Apply
-
 ### Download
 
 * Download all updates up until today for both CHIEF and TARIC. 
@@ -23,7 +21,7 @@
 * Each update application (and transformation) is wrapped into transaction, so in case of any errors we undo the changes.
 * We send error email (applied) to tariff alerts list in case there is an exception during application/transformation.
 
-## Transform
+### Transform
 
 * Traverse unprocessed operation in chief_mfcm, chief_tame tables an process them.
 * Send success email if transformation succeeded (successful_transformation_notice) to tariff alerts list.
