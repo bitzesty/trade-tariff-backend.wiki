@@ -30,4 +30,4 @@
 
 ## Notes
 
-* There is a reason behind sequence of TARIC update application -> CHIEF update application -> CHIEF update transformation. If we would apply all TARIC updates where certain GoodsNomenclature entry would be introduced and later removed (say in a long term), then applying CHIEF updates after all TARIC's updates may yield errors as certain measures couldn't be created since that GoodsNomenclature entry won't exist.
+* There is a reason behind sequence of each_day.loop { TARIC update application; CHIEF update application; CHIEF update transformation }. If we would apply all TARIC updates where certain GoodsNomenclature entry would be introduced and later removed (say in a long term), then applying CHIEF updates after all TARIC's updates may yield errors as certain measures couldn't be created since that GoodsNomenclature entry won't exist.
