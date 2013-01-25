@@ -5,15 +5,15 @@
 ### Download
 
 * Download all updates up until today for both CHIEF and TARIC. 
-  * We only download updates since 6th of June 2012 for TARIC and 30th of June 2012 for CHIEF (as initial seed files cover measures before these dates).
-  * We notify tariff alerts list if there is no CHIEF or TARIC update for 3rd time in a row (missing_updates email).
-  * We notify tariff alerts list if update cannot be written to file system due to permission errors (file_write_error email).
-  * We mark update as failed if we retry downloading it for pre-set max retry count. If there are any failed updates, updates will not applied later. We send retry_count_exceeded email to tariff alerts list.
-  * If we receive update with blank content we mark it as failed and send email (blank_update) to tariff alerts list.
-  * We do not redownload failed updates. You have to manually remove this entry from file system so that it would get redownloaded.
-  * We mark update as missing if server successfully returns 404 Not Found response without errors. We mark updates as missing only on the next day, considering the fact that may appear in the server at any time throughout the day. Missing updates do not need redownloading.
-  * Successfully downloaded update is marked as Pending (as pending for application).
-  * Applied update is the one that has been parsed and its records were transfered to the database.
+* We only download updates since 6th of June 2012 for TARIC and 30th of June 2012 for CHIEF (as initial seed files cover measures before these dates).
+* We notify tariff alerts list if there is no CHIEF or TARIC update for 3rd time in a row (missing_updates email).
+* We notify tariff alerts list if update cannot be written to file system due to permission errors (file_write_error email).
+* We mark update as failed if we retry downloading it for pre-set max retry count. If there are any failed updates, updates will not applied later. We send retry_count_exceeded email to tariff alerts list.
+* If we receive update with blank content we mark it as failed and send email (blank_update) to tariff alerts list.
+* We do not redownload failed updates. You have to manually remove this entry from file system so that it would get redownloaded.
+* We mark update as missing if server successfully returns 404 Not Found response without errors. We mark updates as missing only on the next day, considering the fact that may appear in the server at any time throughout the day. Missing updates do not need redownloading.
+* Successfully downloaded update is marked as Pending (as pending for application).
+* Applied update is the one that has been parsed and its records were transfered to the database.
 
 ### Apply
 
