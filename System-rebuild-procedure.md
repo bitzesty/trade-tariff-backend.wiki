@@ -37,3 +37,9 @@
     ```shell
     bundle exec rake tariff:sync:apply
     ```
+
+9. Reindex content in ElasticSearch.
+
+    ```shell
+    bundle exec rake tariff:reindex
+    ```
