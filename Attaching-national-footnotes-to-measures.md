@@ -38,9 +38,4 @@ insert into footnote_descriptions /* 200 10 */(footnote_description_period_sid,l
     insert into footnote_association_measures /* 43020 */ (measure_sid, footnote_type_id, footnote_id, national) values (<measure_sid>,'XX','YYY',1);
     ```
 
-6. Reload static national data on the system:
-
-    ```shell
-    bundle exec rake tariff:remove:chief:static_national_data
-    bundle exec rake tariff:install:chief:static_national_data
-    ```
+6. Create a migration that adds (and removes) these entries.
