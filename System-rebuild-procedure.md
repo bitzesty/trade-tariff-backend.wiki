@@ -15,6 +15,7 @@
 4. Load support data like CHIEF standing data, standing national data, various notes.
 
     ```shell
+    bundle exec rake tariff:remove
     bundle exec rake tariff:install
     ```
 
