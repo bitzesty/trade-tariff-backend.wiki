@@ -6,7 +6,7 @@
    bundle exec rake db:migrate
    ```
 
-3. Import TARIC initial seed (~3 hours).
+3. Import TARIC initial seed (~9 hours).
 
     ```shell
     time bundle exec rake importer:taric:import TARGET=OBEXTACT.xml
@@ -33,7 +33,7 @@
     time MODE=initial_load bundle exec rake tariff:sync:transform 
     ```
 
-8. Synchronize with latest updates (around 6 hours).
+8. Synchronize with latest updates (around 7.5 hours).
 
     ```shell
     bundle exec rake tariff:sync:apply
