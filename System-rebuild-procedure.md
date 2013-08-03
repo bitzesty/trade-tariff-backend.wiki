@@ -6,7 +6,7 @@
    bundle exec rake db:migrate
    ```
 
-3. Import TARIC initial seed (~9 hours).
+3. Import TARIC initial seed (~13 hours).
 
     ```shell
     time bundle exec rake importer:taric:import TARGET=OBEXTACT.xml
