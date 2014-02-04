@@ -3,7 +3,7 @@
 2. Run schema migrations.
 
    ```shell
-   bundle exec rake db:migrate
+   govuk_setenv tariff-api bundle exec rake db:migrate
    ```
 
 3. Import the initial seed files, [download](https://github.com/downloads/alphagov/trade-tariff-backend/taric-initial-load.tar.gz) and put in the data folder. (~13 hours).
