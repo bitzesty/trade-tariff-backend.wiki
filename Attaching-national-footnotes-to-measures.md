@@ -1,4 +1,8 @@
-Current (manual) process goes as follows:
+Current process:
+
+You should use data migrations, check [this one](https://github.com/alphagov/trade-tariff-backend/blob/51118b589bad928ea5db6c4a9581f0f4fb432dd4/db/data_migrations/20130808081012_add_national_footnote_to_cd622.rb) for an example.
+
+Manual, **legacy** process goes as follows:
 
 1. Add footnote record into db/chief/static_national_data_insert.sql , e.g.:
 
