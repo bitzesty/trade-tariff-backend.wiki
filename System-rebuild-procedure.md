@@ -33,7 +33,7 @@
     govuk_setenv tariff-api time MODE=initial_load bundle exec rake tariff:sync:transform 
     ```
 
-8. Synchronize with latest updates (around 7.5 hours).
+8. Synchronize with latest updates (around 7.5 hours). Watch the process, curb (the downloader) fails sometimes with HostResolutionError for no reason.
 
     ```shell
     govuk_setenv tariff-api bundle exec rake tariff:sync:apply
