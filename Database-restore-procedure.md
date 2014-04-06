@@ -11,12 +11,12 @@ From time to time we need to restore a database backup, eg we've fixed a bug and
 
 ## Process
 
-* Copy the database snapshot to the application server of the environment that you will be modifying.
-* Confirm that you aren't doing this change within the window of any automated processes by looking at the crontab or similar. Allow 20 minutes for the database restore to complete?
-* `cd /var/apps/tariff-api`
-* Test that you can access the database OK `govuk_setenv tariff-api bundle exec rails db -p` will access the MySQL console and can be used to accomplish this process.
-* `pv path/to/tariff_production_2013-01-21_06h43m.Monday.sql.bz2 | bzcat | head` or other pager can be used to verify that the SQL script will be read correctly.
-* `pv path/to/tariff_production_2013-01-21_06h43m.Monday.sql.bz2 | bzcat | govuk_setenv tariff-api bundle exec rails db -p` will run the database import. This takes 11 - 16 minutes depending on server load, disk IO, environment, etc.
-* Deploy backend with migrations to pick up any schema changes that should be applied.
+1. Copy the database snapshot to the application server of the environment that you will be modifying.
+1. Confirm that you aren't doing this change within the window of any automated processes by looking at the crontab or similar. Allow 20 minutes for the database restore to complete?
+1. `cd /var/apps/tariff-api`
+1. Test that you can access the database OK `govuk_setenv tariff-api bundle exec rails db -p` will access the MySQL console and can be used to accomplish this process.
+1. `pv path/to/tariff_production_2013-01-21_06h43m.Monday.sql.bz2 | bzcat | head` or other pager can be used to verify that the SQL script will be read correctly.
+1. `pv path/to/tariff_production_2013-01-21_06h43m.Monday.sql.bz2 | bzcat | govuk_setenv tariff-api bundle exec rails db -p` will run the database import. This takes 11 - 16 minutes depending on server load, disk IO, environment, etc.
+1. Deploy backend with migrations to pick up any schema changes that should be applied.
 
 cron tasks should then be able to run (although you may wish to run rake tasks now as part of a deployment to check that a fix worked, for example).
