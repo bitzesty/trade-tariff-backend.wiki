@@ -1,6 +1,6 @@
 # Overview
 
-From time to time we need to restore a database backup; eg we've fixed a bug and need to apply sequential updates from a point in the past. This describes how to safely accomplish that.
+From time to time we need to restore a database backup, eg we've fixed a bug and need to apply sequential updates from a point in the past. This describes how to safely accomplish that.
 
 ## Prerequisites
 
