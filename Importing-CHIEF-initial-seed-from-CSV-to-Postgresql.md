@@ -176,4 +176,96 @@ FROM temp_chief_tame WHERE msrgp_code IN ('EX', 'VT', 'DL', 'PR', 'DP', 'DO', 'H
 
 DROP TABLE temp_chief_tame;
 
+
+
+---------------- LOAD chief_mfcm table ----------------
+
+-- Create temporary table to store CVS contents
+
+CREATE TEMPORARY TABLE temp_chief_mfcm
+(
+  fe_tsmp timestamp without time zone,
+  msrgp_code varchar(255),
+  msr_type varchar(255),
+  tty_code varchar(255),
+  tar_msr_no varchar(255),
+  le_tsmp varchar(255),
+  current_ind varchar(255),
+  audit_tsmp varchar(255),
+  cmdty_code varchar(255),
+  cmdty_msr_xhdg varchar(255),
+  null_tri_rqd varchar(255),
+  exports_use_ind varchar(255)
+);
+
+
+-- Move contents from CVS to temporary table
+
+COPY temp_chief_mfcm FROM '/Users/harq/Downloads/tariff/CHIEF_INITIAL_CSV/MFCM.csv' WITH CSV HEADER;
+
+
+-- Insert into desired table from temporary table
+
+INSERT INTO chief_mfcm (fe_tsmp, msrgp_code, msr_type, tty_code, tar_msr_no, le_tsmp, audit_tsmp, cmdty_code, cmdty_msr_xhdg, null_tri_rqd, exports_use_ind, amend_indicator)
+SELECT  fe_tsmp,
+        NULLIF(msrgp_code, '') AS msrgp_code,
+        NULLIF(msr_type, '') AS msr_type,
+        NULLIF(tty_code, '') AS tty_code,
+        NULLIF(REPLACE(tar_msr_no, ' ', ''), '') AS tar_msr_no,
+        NULLIF(le_tsmp, '')::timestamp without time zone AS le_tsmp,
+        NULLIF(audit_tsmp, '')::timestamp without time zone AS audit_tsmp,
+        NULLIF(REPLACE(cmdty_code, ' ', ''), '') AS cmdty_code,
+        NULLIF(cmdty_msr_xhdg, '') AS cmdty_msr_xhdg,
+        NULLIF(null_tri_rqd, '') AS null_tri_rqd,
+        NULLIF(exports_use_ind, '')::boolean AS exports_use_ind,
+        'I' AS amend_indicator
+FROM temp_chief_mfcm WHERE msrgp_code IN ('EX', 'VT', 'DL', 'PR', 'DP', 'DO', 'HO');
+
+
+-- Delete unwanted records
+
+DELETE FROM chief_mfcm WHERE LENGTH(cmdty_code) = 9;
+DELETE FROM chief_mfcm WHERE LENGTH(cmdty_code) = 8 AND msr_type NOT IN ('CEX','CON','ECM','EHC','EQC','EWP','PRE');
+
+-- Drop temporary table
+
+DROP TABLE temp_chief_mfcm;
+
+
+---------------- LOAD chief_tbl9 table ----------------
+
+-- Create temporary table to store CVS contents
+
+CREATE TEMPORARY TABLE temp_chief_tbl9
+(
+  fe_tsmp timestamp without time zone,
+  tbl_type varchar(255),
+  tbl_code varchar(255),
+  txtlnno varchar(255),
+  current_ind varchar(255),
+  tbl_txt varchar(255)
+);
+
+
+-- Move contents from CVS to temporary table
+
+COPY temp_chief_tbl9 FROM '/Users/harq/Downloads/tariff/CHIEF_INITIAL_CSV/TBL9.csv' WITH CSV HEADER;
+
+
+-- Insert into desired table from temporary table
+
+
+INSERT INTO chief_tbl9 (fe_tsmp, amend_indicator, tbl_type, tbl_code, txtlnno, tbl_txt)
+SELECT  fe_tsmp,
+        'I' AS amend_indicator,
+        NULLIF(tbl_type, '') AS tbl_type,
+        NULLIF(tbl_code, '') AS tbl_code,
+        NULLIF(txtlnno, '')::numeric AS txtlnno,
+        NULLIF(tbl_txt, '') AS tbl_txt
+FROM temp_chief_tbl9;
+
+
+-- Drop temporary table
+
+DROP TABLE temp_chief_tbl9;
 ```
