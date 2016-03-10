@@ -1,4 +1,7 @@
 ```sql
+
+---------------- LOAD chief_tamf table ----------------
+
 -- Create temporary table to store CVS contents
 
 CREATE TEMPORARY TABLE temp_chief_tamf
@@ -35,7 +38,7 @@ CREATE TEMPORARY TABLE temp_chief_tamf
 
 -- Move contents from CVS to temporary table
 
-COPY temp_chief_tamf FROM 'data/tariff/CHIEF_INITIAL_CSV/TAMF.csv' WITH CSV HEADER;
+COPY temp_chief_tamf FROM '/Users/harq/Downloads/tariff/CHIEF_INITIAL_CSV/TAMF.csv' WITH CSV HEADER;
 
 
 -- Insert into desired table from temporary table
@@ -45,7 +48,7 @@ SELECT  fe_tsmp,
         NULLIF(msrgp_code, '') AS msrgp_code, 
         NULLIF(msr_type, '') AS msr_type, 
         NULLIF(tty_code, '') AS tty_code, 
-        NULLIF(tar_msr_no, '') AS tar_msr_no, 
+        NULLIF(REPLACE(tar_msr_no, ' ', ''), '') AS tar_msr_no,
         NULLIF(adval1_rate, '')::numeric AS adval1_rate, 
         NULLIF(adval2_rate, '')::numeric AS adval2_rate, 
         NULLIF(ai_factor, '') as ai_factor, 
@@ -69,9 +72,108 @@ SELECT  fe_tsmp,
         NULLIF(tamf_sta, '') as tamf_sta, 
         NULLIF(tamf_ty, '') as tamf_ty, 
         'I' AS amend_indicator
-FROM temp_chief_tamf WHERE msrgp_code NOT IN ('EX', 'VT', 'DL', 'PR', 'DP', 'DO', 'HO');
+FROM temp_chief_tamf WHERE msrgp_code IN ('EX', 'VT', 'DL', 'PR', 'DP', 'DO', 'HO');
 
 
 -- Drop temporary table
+
 DROP TABLE temp_chief_tamf;
+
+
+---------------- LOAD chief_tame table ----------------
+
+
+-- Create temporary table to store CVS contents
+
+CREATE TEMPORARY TABLE temp_chief_tame
+(
+  fe_tsmp timestamp without time zone,
+  msrgp_code varchar(255),
+  msr_type varchar(255),
+  tty_code varchar(255),
+  tar_msr_no varchar(255),
+  le_tsmp varchar(255),
+  current_ind varchar(255),
+  adval_rate varchar(255),
+  alch_sgth varchar(255),
+  audit_tsmp varchar(255),
+  cap_ai_stmt varchar(255),
+  cap_max_pct varchar(255),
+  cmdty_msr_xhdg varchar(255),
+  comp_mthd varchar(255),
+  cpc_wvr_phb varchar(255),
+  ec_msr_set varchar(255),
+  ec_sctr varchar(255),
+  mip_band_exch varchar(255),
+  mip_rate_exch varchar(255),
+  mip_uoq_code varchar(255),
+  nba_id varchar(255),
+  null_tri_rqd varchar(255),
+  qta_code_uk varchar(255),
+  qta_elig_use varchar(255),
+  qta_exch_rate varchar(255),
+  qta_no varchar(255),
+  qta_uoq_code varchar(255),
+  rfa varchar(255),
+  rfs_code_1 varchar(255),
+  rfs_code_2 varchar(255),
+  rfs_code_3 varchar(255),
+  rfs_code_4 varchar(255),
+  rfs_code_5 varchar(255),
+  tdr_spr_sur varchar(255),
+  exports_use_ind varchar(255)
+);
+
+
+-- Move contents from CVS to temporary table
+
+COPY temp_chief_tame FROM '/Users/harq/Downloads/tariff/CHIEF_INITIAL_CSV/TAME.csv' WITH CSV HEADER;
+
+
+-- Insert into desired table from temporary table
+
+
+INSERT INTO chief_tame (fe_tsmp, msrgp_code, msr_type, tty_code, tar_msr_no, le_tsmp, adval_rate, alch_sgth, audit_tsmp, cap_ai_stmt, cap_max_pct, cmdty_msr_xhdg, comp_mthd, cpc_wvr_phb, ec_msr_set, ec_sctr, mip_band_exch, mip_rate_exch, mip_uoq_code, nba_id, null_tri_rqd, qta_code_uk, qta_elig_use, qta_exch_rate, qta_no, qta_uoq_code, rfa, rfs_code_1, rfs_code_2, rfs_code_3, rfs_code_4, rfs_code_5, tdr_spr_sur, exports_use_ind, amend_indicator)
+SELECT  fe_tsmp,
+        NULLIF(msrgp_code, '') AS msrgp_code,
+        NULLIF(msr_type, '') AS msr_type,
+        NULLIF(tty_code, '') AS tty_code,
+        NULLIF(REPLACE(tar_msr_no, ' ', ''), '') AS tar_msr_no,
+        NULLIF(le_tsmp, '')::timestamp without time zone AS le_tsmp,
+        NULLIF(adval_rate, '')::numeric AS adval_rate,
+        NULLIF(alch_sgth, '')::numeric AS alch_sgth,
+        NULLIF(audit_tsmp, '')::timestamp without time zone AS audit_tsmp,
+        NULLIF(cap_ai_stmt, '') AS cap_ai_stmt,
+        NULLIF(cap_max_pct, '')::numeric AS cap_max_pct,
+        NULLIF(cmdty_msr_xhdg, '') AS cmdty_msr_xhdg,
+        NULLIF(comp_mthd, '') AS comp_mthd,
+        NULLIF(cpc_wvr_phb, '') AS cpc_wvr_phb,
+        NULLIF(ec_msr_set, '') AS ec_msr_set,
+        NULLIF(ec_sctr, '') AS ec_sctr,
+        NULLIF(mip_band_exch, '') AS mip_band_exch,
+        NULLIF(mip_rate_exch, '') AS mip_rate_exch,
+        NULLIF(mip_uoq_code, '') AS mip_uoq_code,
+        NULLIF(nba_id, '') AS nba_id,
+        NULLIF(null_tri_rqd, '') AS null_tri_rqd,
+        NULLIF(qta_code_uk, '') AS qta_code_uk,
+        NULLIF(qta_elig_use, '') AS qta_elig_use,
+        NULLIF(qta_exch_rate, '') AS qta_exch_rate,
+        NULLIF(qta_no, '') AS qta_no,
+        NULLIF(qta_uoq_code, '') AS qta_uoq_code,
+        NULLIF(rfa, '') AS rfa,
+        NULLIF(rfs_code_1, '') AS rfs_code_1,
+        NULLIF(rfs_code_2, '') AS rfs_code_2,
+        NULLIF(rfs_code_3, '') AS rfs_code_3,
+        NULLIF(rfs_code_4, '') AS rfs_code_4,
+        NULLIF(rfs_code_5, '') AS rfs_code_5,
+        NULLIF(tdr_spr_sur, '') AS tdr_spr_sur,
+        NULLIF(exports_use_ind, '')::boolean AS exports_use_ind,
+        'I' AS amend_indicator
+FROM temp_chief_tame WHERE msrgp_code IN ('EX', 'VT', 'DL', 'PR', 'DP', 'DO', 'HO');
+
+
+-- Drop temporary table
+
+DROP TABLE temp_chief_tame;
+
 ```
