@@ -1,5 +1,4 @@
 ```sql
-
 ---------------- LOAD chief_tamf table ----------------
 
 -- Create temporary table to store CVS contents
@@ -268,4 +267,111 @@ FROM temp_chief_tbl9;
 -- Drop temporary table
 
 DROP TABLE temp_chief_tbl9;
+
+
+
+
+---------------- LOAD chief_comm table ----------------
+
+-- Create temporary table to store CVS contents
+
+CREATE TEMPORARY TABLE temp_chief_comm
+(
+  fe_tsmp timestamp without time zone,
+  cmdty_code varchar(255), 
+  le_tsmp varchar(255), 
+  current_ind varchar(255), 
+  add_rlf_alwd_ind varchar(255), 
+  alcohol_cmdty varchar(255), 
+  audit_tsmp varchar(255), 
+  chi_doti_rqd varchar(255), 
+  cmdty_bbeer varchar(255), 
+  cmdty_beer varchar(255), 
+  cmdty_euse_alwd varchar(255), 
+  cmdty_exp_rfnd varchar(255), 
+  cmdty_mdecln varchar(255), 
+  exp_lcnc_rqd varchar(255), 
+  ex_ec_scode_rqd varchar(255), 
+  full_dty_adval1 varchar(255), 
+  full_dty_adval2 varchar(255), 
+  full_dty_exch varchar(255),
+  full_dty_spfc1 varchar(255), 
+  full_dty_spfc2 varchar(255), 
+  full_dty_type varchar(255), 
+  full_dty_uoq_c2 varchar(255), 
+  full_dty_uoq1 varchar(255), 
+  full_dty_uoq2 varchar(255), 
+  full_duty_type varchar(255), 
+  im_ec_score_rqd varchar(255), 
+  imp_exp_use varchar(255), 
+  nba_id varchar(255), 
+  perfume_cmdty varchar(255), 
+  rfa varchar(255), 
+  season_end varchar(255), 
+  season_start varchar(255), 
+  spv_code varchar(255), 
+  spv_xhdg varchar(255), 
+  uoq_code_cdu1 varchar(255), 
+  uoq_code_cdu2 varchar(255), 
+  uoq_code_cdu3 varchar(255), 
+  whse_cmdty varchar(255), 
+  wines_cmdty varchar(255)
+);
+
+-- Move contents from CVS to temporary table
+
+COPY temp_chief_comm FROM '/Users/harq/Downloads/tariff/CHIEF_INITIAL_CSV/COMM.csv' WITH CSV HEADER;
+
+-- Insert into desired table from temporary table
+
+
+INSERT INTO chief_comm (fe_tsmp, amend_indicator, cmdty_code, le_tsmp, add_rlf_alwd_ind,  alcohol_cmdty,  audit_tsmp, chi_doti_rqd,  cmdty_bbeer,  cmdty_beer,  cmdty_euse_alwd,  cmdty_exp_rfnd,  cmdty_mdecln,  exp_lcnc_rqd,  ex_ec_scode_rqd,  full_dty_adval1,  full_dty_adval2,  full_dty_exch, full_dty_spfc1,  full_dty_spfc2,  full_dty_ttype,  full_dty_uoq_c2,  full_dty_uoq1,  full_dty_uoq2,  full_duty_type,  im_ec_score_rqd, imp_exp_use,  nba_id, perfume_cmdty,  rfa,  season_end,  season_start,  spv_code,  spv_xhdg,  uoq_code_cdu1,  uoq_code_cdu2,  uoq_code_cdu3,  whse_cmdty, wines_cmdty)
+SELECT  fe_tsmp,
+        'I' AS amend_indicator,
+        NULLIF(REPLACE(cmdty_code, ' ', ''), '') AS cmdty_code,
+        NULLIF(le_tsmp, '')::timestamp without time zone AS le_tsmp,
+        CASE WHEN add_rlf_alwd_ind = 'N' THEN false ELSE true END AS add_rlf_alwd_ind, 
+        CASE WHEN alcohol_cmdty = 'N' THEN false ELSE true END AS alcohol_cmdty, 
+        NULLIF(audit_tsmp, '')::timestamp without time zone AS audit_tsmp,
+        CASE WHEN chi_doti_rqd = 'N' THEN false ELSE true END AS chi_doti_rqd, 
+        CASE WHEN cmdty_bbeer = 'N' THEN false ELSE true END AS cmdty_bbeer, 
+        CASE WHEN cmdty_beer = 'N' THEN false ELSE true END AS cmdty_beer, 
+        CASE WHEN cmdty_euse_alwd = 'N' THEN false ELSE true END AS cmdty_euse_alwd, 
+        CASE WHEN cmdty_exp_rfnd = 'N' THEN false ELSE true END AS cmdty_exp_rfnd, 
+        CASE WHEN cmdty_mdecln = 'N' THEN false ELSE true END AS cmdty_mdecln, 
+        CASE WHEN exp_lcnc_rqd = 'N' THEN false ELSE true END AS exp_lcnc_rqd,
+        CASE WHEN ex_ec_scode_rqd = 'N' THEN false ELSE true END AS ex_ec_scode_rqd,
+        NULLIF(full_dty_adval1, '')::numeric AS full_dty_adval1, 
+        NULLIF(full_dty_adval2, '')::numeric AS full_dty_adval2, 
+        NULLIF(full_dty_exch, '') AS full_dty_exch,
+        NULLIF(full_dty_spfc1, '')::numeric AS full_dty_spfc1, 
+        NULLIF(full_dty_spfc2, '')::numeric AS full_dty_spfc2, 
+        NULLIF(full_dty_type, '') AS full_dty_ttype, 
+        NULLIF(full_dty_uoq_c2, '') AS full_dty_uoq_c2, 
+        NULLIF(full_dty_uoq1, '') AS full_dty_uoq1, 
+        NULLIF(full_dty_uoq2, '') AS full_dty_uoq2, 
+        NULLIF(full_duty_type, '') AS full_duty_type, 
+        CASE WHEN im_ec_score_rqd = 'N' THEN false ELSE true END AS im_ec_score_rqd,
+        CASE WHEN imp_exp_use = 'N' THEN false ELSE true END AS imp_exp_use, 
+        NULLIF(nba_id, '') AS nba_id,
+        CASE WHEN perfume_cmdty = 'N' THEN false ELSE true END AS perfume_cmdty, 
+        NULLIF(rfa, '') AS rfa, 
+        NULLIF(season_end, '')::numeric AS season_end, 
+        NULLIF(season_start, '')::numeric AS season_start, 
+        NULLIF(spv_code, '') AS spv_code, 
+        CASE WHEN spv_xhdg = 'N' THEN false ELSE true END AS spv_xhdg, 
+        NULLIF(uoq_code_cdu1, '') AS uoq_code_cdu1, 
+        NULLIF(uoq_code_cdu2, '') AS uoq_code_cdu2, 
+        NULLIF(uoq_code_cdu3, '') AS uoq_code_cdu3, 
+        CASE WHEN whse_cmdty = 'N' THEN false ELSE true END AS whse_cmdty, 
+        CASE WHEN wines_cmdty = 'N' THEN false ELSE true END AS wines_cmdty
+FROM temp_chief_comm;
+
+-- Delete unwanted records
+
+DELETE FROM chief_comm WHERE LENGTH(cmdty_code) < 10;
+
+-- Drop temporary table
+
+DROP TABLE temp_chief_comm;
 ```
