@@ -37,7 +37,7 @@ CREATE TEMPORARY TABLE temp_chief_tamf
 
 -- Move contents from CVS to temporary table
 
-COPY temp_chief_tamf FROM '/Users/harq/Downloads/tariff/CHIEF_INITIAL_CSV/TAMF.csv' WITH CSV HEADER;
+COPY temp_chief_tamf FROM '/CHIEF_INITIAL_CSV/TAMF.csv' WITH CSV HEADER;
 
 
 -- Insert into desired table from temporary table
@@ -126,7 +126,7 @@ CREATE TEMPORARY TABLE temp_chief_tame
 
 -- Move contents from CVS to temporary table
 
-COPY temp_chief_tame FROM '/Users/harq/Downloads/tariff/CHIEF_INITIAL_CSV/TAME.csv' WITH CSV HEADER;
+COPY temp_chief_tame FROM '/CHIEF_INITIAL_CSV/TAME.csv' WITH CSV HEADER;
 
 
 -- Insert into desired table from temporary table
@@ -200,7 +200,7 @@ CREATE TEMPORARY TABLE temp_chief_mfcm
 
 -- Move contents from CVS to temporary table
 
-COPY temp_chief_mfcm FROM '/Users/harq/Downloads/tariff/CHIEF_INITIAL_CSV/MFCM.csv' WITH CSV HEADER;
+COPY temp_chief_mfcm FROM '/CHIEF_INITIAL_CSV/MFCM.csv' WITH CSV HEADER;
 
 
 -- Insert into desired table from temporary table
@@ -248,7 +248,7 @@ CREATE TEMPORARY TABLE temp_chief_tbl9
 
 -- Move contents from CVS to temporary table
 
-COPY temp_chief_tbl9 FROM '/Users/harq/Downloads/tariff/CHIEF_INITIAL_CSV/TBL9.csv' WITH CSV HEADER;
+COPY temp_chief_tbl9 FROM '/CHIEF_INITIAL_CSV/TBL9.csv' WITH CSV HEADER;
 
 
 -- Insert into desired table from temporary table
@@ -320,7 +320,7 @@ CREATE TEMPORARY TABLE temp_chief_comm
 
 -- Move contents from CVS to temporary table
 
-COPY temp_chief_comm FROM '/Users/harq/Downloads/tariff/CHIEF_INITIAL_CSV/COMM.csv' WITH CSV HEADER;
+COPY temp_chief_comm FROM '/CHIEF_INITIAL_CSV/COMM.csv' WITH CSV HEADER;
 
 -- Insert into desired table from temporary table
 
